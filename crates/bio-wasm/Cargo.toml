@@ -1,0 +1,15 @@
+[package]
+name = "bio-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Thin WebAssembly bindings for bio-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bio-core = { path = "../bio-core" }
+serde.workspace = true
+serde-wasm-bindgen.workspace = true
+wasm-bindgen.workspace = true

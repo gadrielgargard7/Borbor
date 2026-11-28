@@ -1,0 +1,18 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Wasm build artifacts
+web/src/wasm/pkg/
+
+# Node
+node_modules/
+web/dist/
+.pnpm-store/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

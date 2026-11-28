@@ -1,0 +1,10 @@
+@read_1 synthetic multiline read
+ACGTACGTACGTACGT
+TGCATGCATGCATGCA
++
+IIIIIIIIIIIIIIII
+IIIIIIIIIIIIIIII
+@read_2 synthetic read with @ in quality
+GGGGCCCCAAAATTTT
++
+@5?IIIIIIIIIIIII

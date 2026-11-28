@@ -1,0 +1,12 @@
+HEADER    SYNTHETIC DIPEPTIDE FIXTURE                   26-NOV-26   SYNT
+REMARK 465     M RES C SSSEQI
+REMARK 465       GLY A     3
+HELIX    1 H1  ALA A    1  VAL A    2  1                                   2
+ATOM      1  N   ALA A   1       0.000   0.000   0.000  1.00 18.50           N
+ATOM      2  CA  ALA A   1       1.458   0.000   0.000  1.00 19.20           C
+ATOM      3  C   ALA A   1       2.009   1.420   0.000  1.00 20.10           C
+ATOM      4  O   ALA A   1       1.251   2.390   0.000  1.00 21.00           O
+ATOM      5  N   VAL A   2       3.320   1.510   0.000  1.00 22.40           N
+ATOM      6  CA  VAL A   2       3.960   2.820   0.000  1.00 23.00           C
+HETATM    7  O   HOH A 101       6.000   4.000   1.000  1.00 35.00           O
+END

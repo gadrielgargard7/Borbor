@@ -1,0 +1,11 @@
+[package]
+name = "bio-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local-first scientific computing engine for Borbor (FASTA/FASTQ QC and structural inventory)"
+
+[dependencies]
+pdbtbx = { version = "0.12.0", default-features = false, features = ["compression"] }
+serde.workspace = true
+thiserror.workspace = true

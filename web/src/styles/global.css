@@ -1,0 +1,390 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(18, 18, 24, 0.022) 0px,
+    rgba(18, 18, 24, 0.022) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: calc(var(--max-width) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section-pad {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+}
+
+@media (max-width: 809px) {
+  .section-pad {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+/* Typography Hierarchy */
+.h-hero {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 72px;
+  line-height: 72px;
+  letter-spacing: -0.02em;
+  color: var(--near-black);
+}
+
+.h-large {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+  color: var(--near-black);
+}
+
+.h-section {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: var(--near-black);
+}
+
+.h-card {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+  color: var(--near-black);
+}
+
+.h-card-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: -0.04em;
+  color: var(--near-black);
+}
+
+.body-intro {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+.body-std {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: var(--text-body);
+}
+
+.caption {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.compact {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1199px) {
+  .h-hero {
+    font-size: 64px;
+    line-height: 64px;
+  }
+  .h-large {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}
+
+@media (max-width: 809px) {
+  .h-hero {
+    font-size: 48px;
+    line-height: 48px;
+  }
+  .h-large {
+    font-size: 36px;
+    line-height: 42px;
+  }
+  .h-section {
+    font-size: 28px;
+    line-height: 36px;
+  }
+}
+
+/* Cards */
+.card-white {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.card-dark {
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-dark);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--shadow-dark);
+  color: var(--white);
+}
+
+.card-dark .h-card,
+.card-dark .h-card-sub,
+.card-dark .h-section {
+  color: var(--white);
+}
+
+.card-dark .body-std,
+.card-dark .body-intro,
+.card-dark .caption {
+  color: var(--border-muted);
+}
+
+.card-dark-ambient {
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 30% 25%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    transparent 70%
+  );
+  animation: borbor-ambient 15s ease-in-out infinite alternate;
+}
+
+.card-dark-ambient.paused {
+  animation-play-state: paused;
+}
+
+@keyframes borbor-ambient {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 5%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-dark-ambient {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Shared Surface Buttons */
+.sbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  background: transparent;
+}
+
+.sbtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sbtn-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sbtn-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.sbtn-primary {
+  color: var(--white);
+  border-color: var(--near-black);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(18, 18, 24, 0.18);
+}
+
+.sbtn-primary .sbtn-base {
+  background: var(--gradient-dark);
+}
+
+.sbtn-primary .sbtn-hover {
+  background: var(--gradient-dark-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sbtn-secondary {
+  color: var(--near-black);
+  border-color: var(--border-light);
+}
+
+.sbtn-secondary .sbtn-base {
+  background: var(--bg-pale);
+}
+
+.sbtn-secondary .sbtn-hover {
+  background: var(--white);
+}
+
+.sbtn-inverse {
+  color: var(--near-black);
+  border-color: var(--border-muted);
+}
+
+.sbtn-inverse .sbtn-base {
+  background: var(--border-light);
+}
+
+.sbtn-inverse .sbtn-hover {
+  background: linear-gradient(180deg, #f7f7f8 0%, #e0e2e6 100%);
+}
+
+/* Arrow window (24px clipped) */
+.arrow-win {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.arrow-win-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon tile */
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-tile);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--charcoal);
+  flex-shrink: 0;
+}
+
+.card-dark .icon-tile {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+}
+
+/* Status dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--green-accent);
+  box-shadow: 0 0 0 3px var(--green-pale);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Sr-only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
