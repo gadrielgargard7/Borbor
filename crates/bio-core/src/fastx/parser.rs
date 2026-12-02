@@ -126,10 +126,7 @@ impl FastxSession {
                 if b == b'\n' {
                     self.line_number += 1;
                     self.at_line_start = true;
-                } else {
-                    self.at_line_start = false;
                 }
-                continue;
             }
 
             match self.config.format {

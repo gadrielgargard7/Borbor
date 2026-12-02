@@ -101,6 +101,19 @@ fn fastq_truncated_and_length_mismatch_errors() {
 }
 
 #[test]
+fn fastq_non_ascii_preserves_length_accounting() {
+    // Non-ASCII byte 0xFF inside sequence and quality should not shift length accounting.
+    let fq = b"@r1\nACG\xff\n+\nIII\xff\n";
+    let mut sess = FastxSession::new(FastxConfig::new(FastxFormat::Fastq));
+    sess.push_chunk(fq).unwrap();
+    let rep = sess.finish().unwrap();
+    assert_eq!(rep.records_processed, 1);
+    assert_eq!(rep.length_stats.total_bases, 4);
+    assert_eq!(rep.nucleotide_composition.unwrap().invalid, 1);
+    assert_eq!(rep.quality_stats.unwrap().invalid_quality_bytes, 1);
+}
+
+#[test]
 fn fastq_cancellation() {
     let mut sess = FastxSession::new(FastxConfig::new(FastxFormat::Fastq));
     sess.push_chunk(b"@r1\nACGT\n+\nIIII\n").unwrap();

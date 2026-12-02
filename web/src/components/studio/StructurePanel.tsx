@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { Box, RotateCcw, Download, AlertTriangle } from "lucide-react";
+import { Box, RotateCcw, Download, AlertTriangle, Camera } from "lucide-react";
+import type { PluginUIContext } from "molstar/lib/mol-plugin-ui/context";
 import { sniffFile, type SniffResult } from "../../services/file-validation";
 import {
   downloadStructureCsv,
   downloadStructureJson,
 } from "../../services/report-export";
+import {
+  FIGURE_SIZE_PRESETS,
+  applyMolstarVisualStyle,
+  computeFigureDimensions,
+  exportMolstarPublicationFigure,
+  resetMolstarCamera,
+  type FigureDpi,
+  type FigureSizeKey,
+  type MolstarBgPreset,
+  type MolstarColorScheme,
+  type MolstarStylePreset,
+  type RasterFigureFormat,
+} from "../../services/figure-export";
 import { Reveal, SurfaceButton } from "../MotionPrimitives";
 
 const LARGE_STRUCTURE_BYTES = 15 * 1024 * 1024; // 15 MiB warning threshold
@@ -21,10 +35,6 @@ import type {
 
 type JobStatus = "Ready" | "Reading file" | "Analysing" | "Complete" | "Cancelled" | "Error";
 
-interface MolstarHandle {
-  dispose: () => void;
-}
-
 export function StructurePanel() {
   const [file, setFile] = useState<File | null>(null);
   const [sniff, setSniff] = useState<SniffResult | null>(null);
@@ -33,15 +43,28 @@ export function StructurePanel() {
   const [error, setError] = useState<BioError | null>(null);
   const [result, setResult] = useState<StructureEnvelope | null>(null);
   const [viewerStatus, setViewerStatus] = useState("Ready");
+  const [viewerReady, setViewerReady] = useState(false);
   const [interpretPlddt, setInterpretPlddt] = useState(false);
+  const [largeConfirmed, setLargeConfirmed] = useState(false);
   const [dragging, setDragging] = useState(false);
+
+  const [stylePreset, setStylePreset] =
+    useState<MolstarStylePreset>("polymer-and-ligand");
+  const [colorScheme, setColorScheme] =
+    useState<MolstarColorScheme>("chain-id");
+  const [bgPreset, setBgPreset] = useState<MolstarBgPreset>("white");
+  const [figSize, setFigSize] = useState<FigureSizeKey>("single");
+  const [figDpi, setFigDpi] = useState<FigureDpi>(300);
+  const [figTransparent, setFigTransparent] = useState(false);
+  const [exportingFigure, setExportingFigure] = useState(false);
+  const [figureNote, setFigureNote] = useState<string | null>(null);
 
   const reduced = useReducedMotion();
   const workerRef = useRef<Worker | null>(null);
   const activeJobIdRef = useRef<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const molstarContainerRef = useRef<HTMLDivElement | null>(null);
-  const molstarPluginRef = useRef<MolstarHandle | null>(null);
+  const molstarPluginRef = useRef<PluginUIContext | null>(null);
   const molstarLoadGenRef = useRef(0);
 
   useEffect(() => {
@@ -65,6 +88,8 @@ export function StructurePanel() {
     if (molstarContainerRef.current) {
       molstarContainerRef.current.innerHTML = "";
     }
+    setViewerReady(false);
+    setFigureNote(null);
     setViewerStatus("Ready");
   }
 
@@ -72,6 +97,7 @@ export function StructurePanel() {
     if (!selected) return;
     disposeMolstar();
     setFile(selected);
+    setLargeConfirmed(false);
     setResult(null);
     setError(null);
     setStatus("Ready");
@@ -179,15 +205,64 @@ export function StructurePanel() {
       );
       if (molstarLoadGenRef.current !== gen) return;
       await plugin.builders.structure.hierarchy.applyPreset(trajectory, "default");
+      if (molstarLoadGenRef.current !== gen) return;
+      await applyMolstarVisualStyle(plugin, stylePreset, colorScheme, bgPreset);
       if (molstarLoadGenRef.current === gen) {
+        setViewerReady(true);
         setViewerStatus(`Rendered local ${targetFormat.toUpperCase()} in Mol*`);
       }
     } catch (err) {
       if (molstarLoadGenRef.current === gen) {
+        setViewerReady(false);
         setViewerStatus(
           `Mol* viewer error: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
+    }
+  }
+
+  async function updateVisualStyle(
+    nextStyle: MolstarStylePreset,
+    nextColor: MolstarColorScheme,
+    nextBg: MolstarBgPreset,
+  ) {
+    setStylePreset(nextStyle);
+    setColorScheme(nextColor);
+    setBgPreset(nextBg);
+    const plugin = molstarPluginRef.current;
+    if (!plugin || !viewerReady) return;
+    try {
+      await applyMolstarVisualStyle(plugin, nextStyle, nextColor, nextBg);
+    } catch (err) {
+      setFigureNote(
+        `Style update failed: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  async function handleExportFigure(fmt: RasterFigureFormat) {
+    const plugin = molstarPluginRef.current;
+    if (!plugin || !viewerReady || exportingFigure) return;
+    setExportingFigure(true);
+    setFigureNote(null);
+    try {
+      const stem = (file?.name ?? "structure").replace(/\.[^.]+$/, "");
+      const info = await exportMolstarPublicationFigure(plugin, {
+        filenameStem: stem,
+        sizeKey: figSize,
+        dpi: figDpi,
+        format: fmt,
+        transparent: figTransparent,
+      });
+      setFigureNote(
+        `Exported ${info.filename} (${info.widthPx} x ${info.heightPx} px, ${figDpi} DPI metadata)`,
+      );
+    } catch (err) {
+      setFigureNote(
+        `Figure export error: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    } finally {
+      setExportingFigure(false);
     }
   }
 
@@ -220,6 +295,7 @@ export function StructurePanel() {
     activeJobIdRef.current = null;
     disposeMolstar();
     setFile(null);
+    setLargeConfirmed(false);
     setSniff(null);
     setResult(null);
     setError(null);
@@ -291,15 +367,22 @@ export function StructurePanel() {
               {file.size > LARGE_STRUCTURE_BYTES && (
                 <div className="warn-inline">
                   <AlertTriangle size={14} />
-                  <span>
-                    Large structure file (&gt; 15 MiB). Parsing and 3D rendering
-                    may consume substantial browser memory.
-                  </span>
+                  <label className="control-check">
+                    <input
+                      type="checkbox"
+                      checked={largeConfirmed}
+                      disabled={isRunning}
+                      onChange={(e) => setLargeConfirmed(e.target.checked)}
+                    />
+                    <span>
+                      Large structure file (&gt; 15 MiB). Confirm local memory
+                      usage before analysing.
+                    </span>
+                  </label>
                 </div>
               )}
             </div>
             <div className="status-badge">
-              <span className="status-dot" />
               <span className="compact">{status}</span>
             </div>
           </div>
@@ -331,7 +414,10 @@ export function StructurePanel() {
             <div className="controls-actions">
               <SurfaceButton
                 variant="primary"
-                disabled={isRunning}
+                disabled={
+                  isRunning ||
+                  (file.size > LARGE_STRUCTURE_BYTES && !largeConfirmed)
+                }
                 onClick={runAnalysis}
               >
                 Analyze and render
@@ -358,12 +444,178 @@ export function StructurePanel() {
       )}
 
       <div className="structure-split">
-        <div className="card-white viewer-card">
-          <div className="viewer-bar">
-            <span className="h-card-sub">3D viewer</span>
-            <span className="compact">{viewerStatus}</span>
+        <div className="structure-viewer-col">
+          <div className="card-white viewer-card">
+            <div className="viewer-bar">
+              <span className="h-card-sub">3D viewer</span>
+              <span className="compact">{viewerStatus}</span>
+            </div>
+            <div ref={molstarContainerRef} className="molstar-host" />
           </div>
-          <div ref={molstarContainerRef} className="molstar-host" />
+
+          <div className="card-white detail-card figure-studio-card">
+            <div className="viewer-bar">
+              <h3 className="h-card-sub">Visual style and publication figure</h3>
+              {viewerReady && molstarPluginRef.current && (
+                <button
+                  type="button"
+                  className="mini-action-btn"
+                  onClick={() => resetMolstarCamera(molstarPluginRef.current!)}
+                >
+                  <Camera size={13} />
+                  Reset camera
+                </button>
+              )}
+            </div>
+
+            <div className="figure-controls-grid">
+              <label className="figure-field">
+                <span className="compact">Representation</span>
+                <select
+                  value={stylePreset}
+                  disabled={!viewerReady}
+                  onChange={(e) =>
+                    void updateVisualStyle(
+                      e.target.value as MolstarStylePreset,
+                      colorScheme,
+                      bgPreset,
+                    )
+                  }
+                >
+                  <option value="polymer-and-ligand">Polymer and ligand</option>
+                  <option value="polymer-cartoon">
+                    Polymer cartoon (hide waters)
+                  </option>
+                  <option value="molecular-surface">Molecular surface</option>
+                  <option value="atomic-detail">
+                    Atomic detail (ball-and-stick)
+                  </option>
+                  <option value="illustrative">Illustrative (spacefill)</option>
+                </select>
+              </label>
+
+              <label className="figure-field">
+                <span className="compact">Colour scheme</span>
+                <select
+                  value={colorScheme}
+                  disabled={!viewerReady}
+                  onChange={(e) =>
+                    void updateVisualStyle(
+                      stylePreset,
+                      e.target.value as MolstarColorScheme,
+                      bgPreset,
+                    )
+                  }
+                >
+                  <option value="chain-id">Chain ID</option>
+                  <option value="secondary-structure">
+                    Secondary structure
+                  </option>
+                  <option value="element-symbol">Element (CPK)</option>
+                  <option value="sequence-id">Sequence position (N to C)</option>
+                  <option value="hydrophobicity">Hydrophobicity</option>
+                  <option value="uncertainty">B-factor / uncertainty</option>
+                </select>
+              </label>
+
+              <label className="figure-field">
+                <span className="compact">Canvas background</span>
+                <select
+                  value={bgPreset}
+                  disabled={!viewerReady}
+                  onChange={(e) =>
+                    void updateVisualStyle(
+                      stylePreset,
+                      colorScheme,
+                      e.target.value as MolstarBgPreset,
+                    )
+                  }
+                >
+                  <option value="white">Pure white (#FFFFFF)</option>
+                  <option value="editorial">Workspace light (#F7F7F8)</option>
+                  <option value="charcoal">Charcoal (#121218)</option>
+                </select>
+              </label>
+
+              <label className="figure-field">
+                <span className="compact">Journal column width</span>
+                <select
+                  value={figSize}
+                  disabled={!viewerReady || exportingFigure}
+                  onChange={(e) => setFigSize(e.target.value as FigureSizeKey)}
+                >
+                  {(
+                    Object.entries(FIGURE_SIZE_PRESETS) as [
+                      FigureSizeKey,
+                      (typeof FIGURE_SIZE_PRESETS)[FigureSizeKey],
+                    ][]
+                  ).map(([key, spec]) => (
+                    <option key={key} value={key}>
+                      {spec.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="figure-field">
+                <span className="compact">Print resolution</span>
+                <select
+                  value={figDpi}
+                  disabled={!viewerReady || exportingFigure}
+                  onChange={(e) =>
+                    setFigDpi(Number(e.target.value) as FigureDpi)
+                  }
+                >
+                  <option value={300}>300 DPI (colour / 3D standard)</option>
+                  <option value={600}>600 DPI (high-density print)</option>
+                </select>
+              </label>
+
+              <label className="control-check figure-check">
+                <input
+                  type="checkbox"
+                  checked={figTransparent}
+                  disabled={!viewerReady || exportingFigure}
+                  onChange={(e) => setFigTransparent(e.target.checked)}
+                />
+                <span className="compact">Transparent export background</span>
+              </label>
+            </div>
+
+            <div className="figure-export-bar">
+              <div className="compact tabular">
+                Target:{" "}
+                {(() => {
+                  const d = computeFigureDimensions(figSize, figDpi);
+                  return `${d.widthPx} x ${d.heightPx} px (${d.widthMm} x ${d.heightMm} mm at ${figDpi} DPI)`;
+                })()}
+              </div>
+              <div className="toolbar-actions">
+                <SurfaceButton
+                  variant="secondary"
+                  disabled={!viewerReady || exportingFigure}
+                  onClick={() => void handleExportFigure("png")}
+                >
+                  <Download size={15} />
+                  Export PNG ({figDpi} DPI)
+                </SurfaceButton>
+                <SurfaceButton
+                  variant="primary"
+                  disabled={!viewerReady || exportingFigure}
+                  onClick={() => void handleExportFigure("tiff")}
+                >
+                  <Download size={15} />
+                  Export TIFF ({figDpi} DPI)
+                </SurfaceButton>
+              </div>
+            </div>
+
+            {figureNote && (
+              <div className="compact tabular figure-note" role="status">
+                {figureNote}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="structure-summary-col">

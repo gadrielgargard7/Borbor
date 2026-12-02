@@ -23,7 +23,11 @@ END
     let rep = analyze_structure(pdb.as_bytes(), StructureFormat::Pdb).unwrap();
     assert_eq!(rep.model_count, 2);
     assert_eq!(rep.chain_count, 1);
-    assert_eq!(rep.atom_count, 6);
+    assert_eq!(rep.atom_count, 7);
+    assert_eq!(
+        rep.chains.iter().map(|c| c.atom_count).sum::<usize>(),
+        rep.atom_count
+    );
     assert_eq!(rep.water_residue_count, 1);
     assert_eq!(rep.alt_loc_identifiers, vec!["A", "B"]);
     assert_eq!(rep.ligands.len(), 1);
@@ -67,6 +71,36 @@ HETATM 3 O  O  . HOH B 1 4.0 5.0 6.0 1.00 30.0 1
     assert_eq!(rep.water_residue_count, 1);
     assert_eq!(rep.secondary_structure.status, "not_provided");
     assert_eq!(rep.missing_residues.status, "not_assessed");
+}
+
+#[test]
+fn mmcif_indented_struct_conf_detected() {
+    let cif = "\
+data_TEST
+loop_
+_struct_conf.id
+_struct_conf.conf_type_id
+  HELX1 HELX_P
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_seq_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+ATOM   1 N  N  . ALA A 1 1.0 2.0 3.0 1.00 20.0 1
+";
+    let rep = analyze_structure(cif.as_bytes(), StructureFormat::Mmcif).unwrap();
+    assert_eq!(rep.secondary_structure.status, "available");
+    assert_eq!(rep.secondary_structure.helix_records, 1);
 }
 
 #[test]

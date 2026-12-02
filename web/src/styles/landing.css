@@ -620,6 +620,21 @@
   min-height: 180px;
 }
 
+@media (min-width: 1200px) {
+  .meas-row-1 > :nth-child(2),
+  .meas-row-2 > :nth-child(2) {
+    margin-top: 24px;
+  }
+  .meas-row-1 > :nth-child(3),
+  .meas-row-2 > :nth-child(3) {
+    margin-top: 48px;
+  }
+  .meas-row-1 > :nth-child(4),
+  .meas-row-2 > :nth-child(4) {
+    margin-top: 16px;
+  }
+}
+
 .meas-card-inner {
   position: relative;
   z-index: 1;

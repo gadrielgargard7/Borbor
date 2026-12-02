@@ -200,7 +200,7 @@ function StageIllustration({ stage }: { stage: (typeof STAGES)[number] }) {
       <ul className="stage-illus-list">
         {stage.items.map((item) => (
           <li key={item} className="stage-illus-item">
-            <span className="status-dot" />
+            <span className="stage-bullet" aria-hidden="true" />
             <span className="body-std">{item}</span>
           </li>
         ))}

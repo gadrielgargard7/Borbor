@@ -161,7 +161,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                     FASTA, FASTQ, FASTQ.GZ, PDB or mmCIF
                   </div>
                   <div className="preview-status-row">
-                    <span className="status-dot" />
                     <span className="compact">Ready for local analysis</span>
                   </div>
                 </div>

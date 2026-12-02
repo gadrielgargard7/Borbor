@@ -6,6 +6,12 @@ import {
   downloadFastxCsv,
   downloadFastxJson,
 } from "../../services/report-export";
+import {
+  exportSvgPlotPublicationFigure,
+  type FigureDpi,
+  type FigureSizeKey,
+  type PlotFigureFormat,
+} from "../../services/figure-export";
 import { Reveal, SurfaceButton } from "../MotionPrimitives";
 import type {
   AlphabetOverride,
@@ -172,6 +178,10 @@ export function SequenceQcPanel() {
     activeJobIdRef.current = null;
     setFile(null);
     setSniff(null);
+    setFormatOverride("fastq");
+    setCompressed(false);
+    setAssemblyMode(false);
+    setAlphabetOverride("auto");
     setResult(null);
     setError(null);
     setProgress(null);
@@ -243,7 +253,6 @@ export function SequenceQcPanel() {
               )}
             </div>
             <div className="status-badge">
-              <span className="status-dot" />
               <span className="compact">{status}</span>
             </div>
           </div>
@@ -475,25 +484,18 @@ export function SequenceQcPanel() {
 
           <div className="charts-grid">
             {rep.quality_stats && rep.quality_stats.per_cycle.length > 0 && (
-              <div className="card-white chart-card">
-                <h4 className="h-card-sub">
-                  Per-cycle mean Phred quality ({rep.quality_stats.encoding})
-                </h4>
-                <PerCyclePlot cycles={rep.quality_stats.per_cycle} />
-              </div>
+              <PerCycleChartCard
+                filenameStem={(result.filename || "fastq").replace(/\.[^.]+$/, "")}
+                encoding={rep.quality_stats.encoding}
+                cycles={rep.quality_stats.per_cycle}
+              />
             )}
 
             {rep.length_stats.histogram.length > 0 && (
-              <div className="card-white chart-card">
-                <h4 className="h-card-sub">Sequence length distribution</h4>
-                <LengthHistogram bins={rep.length_stats.histogram} />
-                <div className="compact tabular" style={{ marginTop: 8 }}>
-                  Mean: {rep.length_stats.mean?.toFixed(2) ?? "N/A"} · Q25:{" "}
-                  {rep.length_stats.q25 ?? "N/A"} · Q75:{" "}
-                  {rep.length_stats.q75 ?? "N/A"} · P90:{" "}
-                  {rep.length_stats.p90 ?? "N/A"}
-                </div>
-              </div>
+              <LengthHistogramCard
+                filenameStem={(result.filename || "sequence").replace(/\.[^.]+$/, "")}
+                lengthStats={rep.length_stats}
+              />
             )}
           </div>
 
@@ -622,68 +624,224 @@ export function SequenceQcPanel() {
   );
 }
 
-function PerCyclePlot({
+function PlotFigureToolbar({
+  svgRef,
+  filenameStem,
+}: {
+  svgRef: React.RefObject<SVGSVGElement | null>;
+  filenameStem: string;
+}) {
+  const [sizeKey, setSizeKey] = useState<FigureSizeKey>("single");
+  const [dpi, setDpi] = useState<FigureDpi>(600);
+  const [note, setNote] = useState<string | null>(null);
+
+  async function runExport(format: PlotFigureFormat) {
+    if (!svgRef.current) return;
+    try {
+      const res = await exportSvgPlotPublicationFigure(svgRef.current, {
+        filenameStem,
+        sizeKey,
+        dpi,
+        format,
+      });
+      setNote(
+        format === "svg"
+          ? `Exported vector ${res.filename}`
+          : `Exported ${res.filename} (${res.widthPx} x ${res.heightPx} px, ${dpi} DPI)`,
+      );
+    } catch (err) {
+      setNote(
+        `Export error: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
+  return (
+    <div className="plot-export-bar">
+      <div className="plot-export-controls">
+        <select
+          aria-label="Plot column width"
+          value={sizeKey}
+          onChange={(e) => setSizeKey(e.target.value as FigureSizeKey)}
+        >
+          <option value="single">85 mm (1-col)</option>
+          <option value="double">174 mm (2-col)</option>
+        </select>
+        <select
+          aria-label="Plot print DPI"
+          value={dpi}
+          onChange={(e) => setDpi(Number(e.target.value) as FigureDpi)}
+        >
+          <option value={600}>600 DPI</option>
+          <option value={300}>300 DPI</option>
+        </select>
+        <button
+          type="button"
+          className="mini-action-btn"
+          onClick={() => void runExport("svg")}
+        >
+          SVG
+        </button>
+        <button
+          type="button"
+          className="mini-action-btn"
+          onClick={() => void runExport("png")}
+        >
+          PNG
+        </button>
+        <button
+          type="button"
+          className="mini-action-btn"
+          onClick={() => void runExport("tiff")}
+        >
+          TIFF
+        </button>
+      </div>
+      {note && <div className="compact tabular figure-note">{note}</div>}
+    </div>
+  );
+}
+
+function PerCycleChartCard({
+  filenameStem,
+  encoding,
   cycles,
 }: {
+  filenameStem: string;
+  encoding: string;
+  cycles: { cycle: number; mean: number }[];
+}) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  return (
+    <div className="card-white chart-card">
+      <h4 className="h-card-sub">Per-cycle mean Phred quality ({encoding})</h4>
+      <PerCyclePlot svgRef={svgRef} cycles={cycles} />
+      <PlotFigureToolbar
+        svgRef={svgRef}
+        filenameStem={`${filenameStem}.per-cycle-quality`}
+      />
+    </div>
+  );
+}
+
+function LengthHistogramCard({
+  filenameStem,
+  lengthStats,
+}: {
+  filenameStem: string;
+  lengthStats: FastxEnvelope["report"]["length_stats"];
+}) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  return (
+    <div className="card-white chart-card">
+      <h4 className="h-card-sub">Sequence length distribution</h4>
+      <LengthHistogram svgRef={svgRef} bins={lengthStats.histogram} />
+      <div className="compact tabular" style={{ marginTop: 8 }}>
+        Mean: {lengthStats.mean?.toFixed(2) ?? "N/A"} · Q25:{" "}
+        {lengthStats.q25 ?? "N/A"} · Q75: {lengthStats.q75 ?? "N/A"} · P90:{" "}
+        {lengthStats.p90 ?? "N/A"}
+      </div>
+      <PlotFigureToolbar
+        svgRef={svgRef}
+        filenameStem={`${filenameStem}.length-distribution`}
+      />
+    </div>
+  );
+}
+
+function PerCyclePlot({
+  svgRef,
+  cycles,
+}: {
+  svgRef: React.RefObject<SVGSVGElement | null>;
   cycles: { cycle: number; mean: number }[];
 }) {
   const width = 560;
-  const height = 180;
-  const padL = 36;
+  const height = 190;
+  const padL = 40;
   const padR = 16;
   const padT = 16;
-  const padB = 28;
+  const padB = 30;
   const maxCycle = cycles[cycles.length - 1]?.cycle || 1;
+  const plotH = height - padT - padB;
+  const yForQ = (q: number) => height - padB - (Math.min(42, q) / 42) * plotH;
 
   const points = cycles
     .map((c) => {
       const x =
         padL +
         ((c.cycle - 1) / Math.max(1, maxCycle - 1)) * (width - padL - padR);
-      const y =
-        height -
-        padB -
-        (Math.min(42, c.mean) / 42) * (height - padT - padB);
+      const y = yForQ(c.mean);
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     })
     .join(" ");
 
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${width} ${height}`}
       className="plot-svg"
       role="img"
       aria-label="Per-cycle mean Phred quality plot"
     >
+      {[20, 30].map((q) => (
+        <g key={q}>
+          <line
+            x1={padL}
+            y1={yForQ(q)}
+            x2={width - padR}
+            y2={yForQ(q)}
+            stroke="#E0E2E6"
+            strokeDasharray="3 3"
+          />
+          <text x={6} y={yForQ(q) + 4} fontSize="10" fill="#61646B">
+            Q{q}
+          </text>
+        </g>
+      ))}
       <line
         x1={padL}
         y1={height - padB}
         x2={width - padR}
         y2={height - padB}
-        stroke="#C9CDD2"
+        stroke="#24242A"
+        strokeWidth="1"
       />
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke="#C9CDD2" />
-      <polyline fill="none" stroke="#24242A" strokeWidth="2" points={points} />
-      <text x={4} y={padT + 8} fontSize="11" fill="#61646B">
+      <line
+        x1={padL}
+        y1={padT}
+        x2={padL}
+        y2={height - padB}
+        stroke="#24242A"
+        strokeWidth="1"
+      />
+      <polyline fill="none" stroke="#121218" strokeWidth="2" points={points} />
+      <text x={6} y={padT + 8} fontSize="10" fill="#44454C">
         Q42
       </text>
-      <text x={8} y={height - padB} fontSize="11" fill="#61646B">
+      <text x={12} y={height - padB} fontSize="10" fill="#44454C">
         Q0
       </text>
-      <text x={width / 2 - 36} y={height - 6} fontSize="11" fill="#61646B">
-        Cycle (1 to {maxCycle})
+      <text x={width / 2 - 42} y={height - 6} fontSize="11" fill="#24242A">
+        Read cycle (1 to {maxCycle})
       </text>
     </svg>
   );
 }
 
-function LengthHistogram({ bins }: { bins: LengthBin[] }) {
+function LengthHistogram({
+  svgRef,
+  bins,
+}: {
+  svgRef: React.RefObject<SVGSVGElement | null>;
+  bins: LengthBin[];
+}) {
   const width = 560;
-  const height = 180;
-  const padL = 36;
+  const height = 190;
+  const padL = 40;
   const padR = 16;
   const padT = 16;
-  const padB = 28;
+  const padB = 30;
   const maxCount = Math.max(1, ...bins.map((b) => b.count));
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
@@ -691,6 +849,7 @@ function LengthHistogram({ bins }: { bins: LengthBin[] }) {
 
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${width} ${height}`}
       className="plot-svg"
       role="img"
@@ -701,9 +860,17 @@ function LengthHistogram({ bins }: { bins: LengthBin[] }) {
         y1={height - padB}
         x2={width - padR}
         y2={height - padB}
-        stroke="#C9CDD2"
+        stroke="#24242A"
+        strokeWidth="1"
       />
-      <line x1={padL} y1={padT} x2={padL} y2={height - padB} stroke="#C9CDD2" />
+      <line
+        x1={padL}
+        y1={padT}
+        x2={padL}
+        y2={height - padB}
+        stroke="#24242A"
+        strokeWidth="1"
+      />
       {bins.map((b, i) => {
         const h = (b.count / maxCount) * plotH;
         const x = padL + i * (plotW / bins.length) + 2;
@@ -716,17 +883,17 @@ function LengthHistogram({ bins }: { bins: LengthBin[] }) {
             width={barW}
             height={h}
             rx={2}
-            fill="#44454C"
+            fill="#24242A"
           />
         );
       })}
-      <text x={4} y={padT + 8} fontSize="11" fill="#61646B">
+      <text x={6} y={padT + 8} fontSize="10" fill="#44454C">
         {maxCount}
       </text>
-      <text x={14} y={height - padB} fontSize="11" fill="#61646B">
+      <text x={16} y={height - padB} fontSize="10" fill="#44454C">
         0
       </text>
-      <text x={width / 2 - 42} y={height - 6} fontSize="11" fill="#61646B">
+      <text x={width / 2 - 42} y={height - 6} fontSize="11" fill="#24242A">
         Length (bp / aa)
       </text>
     </svg>

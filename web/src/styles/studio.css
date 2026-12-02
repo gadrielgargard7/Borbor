@@ -81,9 +81,8 @@
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 6px;
   background: var(--bg-page);
   border: 1px solid var(--border-light);
 }
@@ -252,6 +251,99 @@
   align-items: start;
 }
 
+.structure-viewer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.figure-studio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.figure-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.figure-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.figure-field select,
+.plot-export-controls select {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--white);
+  color: var(--near-black);
+  font-size: 13px;
+}
+
+.figure-field select:disabled {
+  opacity: 0.55;
+}
+
+.figure-check {
+  align-self: end;
+  padding-bottom: 6px;
+}
+
+.figure-export-bar {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.figure-note {
+  color: var(--text-body);
+}
+
+.mini-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-pale);
+  color: var(--near-black);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.mini-action-btn:hover {
+  background: var(--white);
+}
+
+.plot-export-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plot-export-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .viewer-card {
   padding: 16px;
 }
@@ -289,6 +381,22 @@
   z-index: 1000;
 }
 
+.molstar-host .msp-plugin .msp-highlight-info {
+  color: #162a4c;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+}
+
+.molstar-host .msp-plugin .msp-highlight-info-additional {
+  color: #233d6b;
+}
+
+.molstar-host .msp-plugin .msp-highlight-info-hr {
+  background-color: rgba(22, 42, 76, 0.22);
+}
+
 @media (max-width: 1199px) {
   .structure-split {
     grid-template-columns: 1fr;
@@ -303,7 +411,8 @@
     margin-left: 0;
     width: 100%;
   }
-  .charts-grid {
+  .charts-grid,
+  .figure-controls-grid {
     grid-template-columns: 1fr;
   }
 }

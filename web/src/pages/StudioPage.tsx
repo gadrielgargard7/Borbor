@@ -66,7 +66,12 @@ export function StudioPage({ search }: StudioPageProps) {
         </motion.div>
 
         <div className="studio-workspace">
-          {tab === "sequence" ? <SequenceQcPanel /> : <StructurePanel />}
+          <div style={{ display: tab === "sequence" ? "block" : "none" }}>
+            <SequenceQcPanel />
+          </div>
+          <div style={{ display: tab === "structure" ? "block" : "none" }}>
+            <StructurePanel />
+          </div>
         </div>
       </div>
     </main>

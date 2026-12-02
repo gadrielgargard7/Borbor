@@ -26,6 +26,7 @@ pub enum ErrorCode {
     DecompressionLimitExceeded,
     StructureParseError,
     StructureMetadataUnavailable,
+    FigureExportError,
     InternalError,
 }
 

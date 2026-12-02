@@ -149,7 +149,7 @@ pub fn analyze_structure(
     let mut occupancies = Vec::with_capacity(pdb.atom_count());
     let mut b_factors = Vec::with_capacity(pdb.atom_count());
 
-    for atom in pdb.atoms() {
+    for atom in pdb.models().flat_map(|m| m.atoms()) {
         let elem = atom
             .element()
             .map(|e| e.symbol().to_string())
@@ -167,7 +167,7 @@ pub fn analyze_structure(
     }
 
     let mut alt_locs = BTreeSet::new();
-    for conf in pdb.conformers() {
+    for conf in pdb.models().flat_map(|m| m.conformers()) {
         if let Some(alt) = conf.alternative_location() {
             let trimmed = alt.trim();
             if !trimmed.is_empty() {
@@ -176,12 +176,14 @@ pub fn analyze_structure(
         }
     }
 
-    let mut chains = Vec::new();
+    let mut chain_map: BTreeMap<String, ChainSummary> = BTreeMap::new();
     let mut water_residue_count = 0usize;
     let mut ligand_map: BTreeMap<(String, String), (usize, usize)> = BTreeMap::new();
+    let mut total_residues = 0usize;
+    let mut total_atoms = 0usize;
 
-    if let Some(first_model) = pdb.models().next() {
-        for chain in first_model.chains() {
+    for model in pdb.models() {
+        for chain in model.chains() {
             let chain_id = chain.id().to_string();
             let mut polymer_res = 0usize;
             let mut hetero_res = 0usize;
@@ -203,15 +205,24 @@ pub fn analyze_structure(
                     polymer_res += 1;
                 }
             }
-            chains.push(ChainSummary {
+            let c_res = chain.residue_count();
+            let c_atoms = chain.atom_count();
+            total_residues += c_res;
+            total_atoms += c_atoms;
+            let ch_entry = chain_map.entry(chain_id.clone()).or_insert(ChainSummary {
                 id: chain_id,
-                residue_count: chain.residue_count(),
-                atom_count: chain.atom_count(),
-                polymer_residue_count: polymer_res,
-                hetero_residue_count: hetero_res,
+                residue_count: 0,
+                atom_count: 0,
+                polymer_residue_count: 0,
+                hetero_residue_count: 0,
             });
+            ch_entry.residue_count += c_res;
+            ch_entry.atom_count += c_atoms;
+            ch_entry.polymer_residue_count += polymer_res;
+            ch_entry.hetero_residue_count += hetero_res;
         }
     }
+    let chains: Vec<ChainSummary> = chain_map.into_values().collect();
 
     let ligands: Vec<LigandSummary> = ligand_map
         .into_iter()
@@ -256,9 +267,9 @@ pub fn analyze_structure(
         identifier: pdb.identifier.clone(),
         status,
         model_count: pdb.model_count(),
-        chain_count: pdb.chain_count(),
-        residue_count: pdb.residue_count(),
-        atom_count: pdb.atom_count(),
+        chain_count: chains.len(),
+        residue_count: total_residues,
+        atom_count: total_atoms,
         water_residue_count,
         alt_loc_identifiers: alt_locs.into_iter().collect(),
         element_distribution,
@@ -317,7 +328,7 @@ fn extract_secondary_structure(text: &str, format: StructureFormat) -> Secondary
         }
         StructureFormat::Mmcif => {
             if text.contains("_struct_conf.") {
-                helices = text.lines().filter(|l| l.starts_with("HELX_")).count();
+                helices = count_cif_loop_rows(text, "_struct_conf.");
             }
             if text.contains("_struct_sheet_range.") {
                 sheets = count_cif_loop_rows(text, "_struct_sheet_range.");

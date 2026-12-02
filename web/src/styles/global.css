@@ -365,13 +365,11 @@ select {
   color: var(--white);
 }
 
-/* Status dot */
-.status-dot {
-  width: 8px;
-  height: 8px;
+.stage-bullet {
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
-  background: var(--green-accent);
-  box-shadow: 0 0 0 3px var(--green-pale);
+  background: var(--border-muted);
   display: inline-block;
   flex-shrink: 0;
 }

@@ -1,5 +1,6 @@
 pub mod error;
 pub mod fastx;
+pub mod figure;
 pub mod structure;
 
 pub use error::{BioError, ErrorCode, Severity};

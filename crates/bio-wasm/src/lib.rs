@@ -1,4 +1,5 @@
 pub mod fastx;
+pub mod figure;
 pub mod structure;
 
 use wasm_bindgen::prelude::*;
