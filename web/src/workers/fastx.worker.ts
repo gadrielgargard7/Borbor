@@ -52,7 +52,15 @@ self.onmessage = async (event: MessageEvent<FastxWorkerRequest>) => {
     }
     post({ type: "READY", jobId, engineVersion: engine_version() });
 
-    let stream: ReadableStream<Uint8Array> = file.stream();
+    let compressedBytesRead = 0;
+    let stream: ReadableStream<Uint8Array> = file.stream().pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, controller) {
+          compressedBytesRead += chunk.byteLength;
+          controller.enqueue(chunk);
+        },
+      }),
+    );
     if (compressed) {
       if (typeof DecompressionStream === "undefined") {
         post({
@@ -113,7 +121,7 @@ self.onmessage = async (event: MessageEvent<FastxWorkerRequest>) => {
           type: "PROGRESS",
           jobId,
           progress,
-          compressedBytesRead: compressed ? 0 : progress.bytes_processed,
+          compressedBytesRead,
           totalCompressedBytes: file.size,
         });
         lastProgressAt = now;

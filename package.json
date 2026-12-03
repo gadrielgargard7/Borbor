@@ -1,8 +1,13 @@
 {
   "name": "borbor-root",
   "private": true,
+  "license": "Apache-2.0",
+  "author": "Gadriel Borbor Gargard",
+  "scarfSettings": {
+    "enabled": false
+  },
   "scripts": {
-    "build:wasm": "wasm-pack build crates/bio-wasm --target web --out-dir ../../web/src/wasm/pkg --no-opt",
+    "build:wasm": "wasm-pack build crates/bio-wasm --target web --out-dir ../../web/src/wasm/pkg --no-opt && node -e \"require('fs').rmSync('web/src/wasm/pkg/.gitignore',{force:true})\"",
     "build:web": "npm --prefix web run build",
     "check:assets": "node scripts/check-assets.mjs",
     "build:pages": "npm run build:wasm && npm run build:web && npm run check:assets"

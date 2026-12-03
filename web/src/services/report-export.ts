@@ -1,4 +1,9 @@
-import type { FastxEnvelope, StructureEnvelope } from "../types/results";
+import type {
+  AlignEnvelope,
+  FastxEnvelope,
+  StructureEnvelope,
+  VcfEnvelope,
+} from "../types/results";
 
 const APP_VERSION = "0.1.0";
 
@@ -18,7 +23,7 @@ function downloadBlob(content: string, filename: string, mime: string) {
   a.href = url;
   a.download = filename;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function downloadFastxJson(envelope: FastxEnvelope) {
@@ -191,5 +196,109 @@ export function downloadStructureCsv(envelope: StructureEnvelope) {
     rows.join("\n"),
     `${envelope.filename}.structure-inventory.csv`,
     "text/csv;charset=utf-8",
+  );
+}
+
+
+export function downloadVcfJson(envelope: VcfEnvelope) {
+  const payload = {
+    applicationVersion: APP_VERSION,
+    ...envelope,
+  };
+  downloadBlob(
+    JSON.stringify(payload, null, 2),
+    `${envelope.filename}.vcf-qc.json`,
+    "application/json",
+  );
+}
+
+export function downloadVcfCsv(envelope: VcfEnvelope) {
+  const { report } = envelope;
+  const rows: string[] = [];
+  const push = (...cols: (string | number | null | undefined)[]) => {
+    rows.push(cols.map(csvCell).join(","));
+  };
+
+  push("section", "metric", "value", "note");
+  push("provenance", "application_version", APP_VERSION, "");
+  push("provenance", "engine_version", envelope.engineVersion, "");
+  push("provenance", "filename", envelope.filename, "");
+  push("provenance", "fileformat", report.fileformat ?? "unknown", "");
+  push("provenance", "samples", report.sample_count, "");
+  push("provenance", "started_at", envelope.startedAt, "UTC");
+  push("provenance", "completed_at", envelope.completedAt, "UTC");
+  push("summary", "total_records", report.total_records, "");
+  push("summary", "biallelic_records", report.biallelic_records, "");
+  push("summary", "multiallelic_records", report.multiallelic_records, "");
+  push("summary", "snv_count", report.snv_count, "");
+  push("summary", "mnv_count", report.mnv_count, "");
+  push("summary", "insertion_count", report.insertion_count, "");
+  push("summary", "deletion_count", report.deletion_count, "");
+  push("summary", "symbolic_count", report.symbolic_count, "");
+  push("summary", "complex_count", report.complex_count, "");
+  push("summary", "pass_records", report.pass_records, "");
+  push("summary", "transitions", report.transitions, "canonical biallelic A/C/G/T");
+  push("summary", "transversions", report.transversions, "canonical biallelic A/C/G/T");
+  push("summary", "ti_tv_ratio", report.ti_tv_ratio ?? "", "");
+  push("qual", "present_count", report.qual_stats.present_count, "");
+  push("qual", "missing_count", report.qual_stats.missing_count, "");
+  push("qual", "min", report.qual_stats.min ?? "", "");
+  push("qual", "median", report.qual_stats.median ?? "", "");
+  push("qual", "mean", report.qual_stats.mean ?? "", "");
+  push("qual", "max", report.qual_stats.max ?? "", "");
+
+  const filters = Object.entries(report.filter_counts);
+  if (filters.length > 0) {
+    rows.push("");
+    push("filter", "record_count", "", "");
+    for (const [k, v] of filters) {
+      push(k, v, "", "");
+    }
+  }
+
+  const contigs = Object.entries(report.contig_counts);
+  if (contigs.length > 0) {
+    rows.push("");
+    push("contig", "record_count", "", "");
+    for (const [k, v] of contigs) {
+      push(k, v, "", "");
+    }
+  }
+
+  downloadBlob(
+    rows.join("\n"),
+    `${envelope.filename}.vcf-qc.csv`,
+    "text/csv;charset=utf-8",
+  );
+}
+
+export function downloadAlignJson(envelope: AlignEnvelope) {
+  const payload = {
+    applicationVersion: APP_VERSION,
+    ...envelope,
+  };
+  downloadBlob(
+    JSON.stringify(payload, null, 2),
+    `alignment-${envelope.report.mode}-${envelope.report.alphabet}.json`,
+    "application/json",
+  );
+}
+
+export function downloadAlignFasta(envelope: AlignEnvelope) {
+  const { report } = envelope;
+  const headerMeta = `${report.mode} | ${report.scoring_matrix} | score=${report.score} | identity=${report.identity_pct.toFixed(1)}%`;
+  const wrap = (seq: string) => seq.replace(/.{1,80}/g, "$&\n").trimEnd();
+  const content = [
+    `>query_${report.query_start}_${report.query_end} ${headerMeta}`,
+    wrap(report.aligned_query),
+    `>target_${report.target_start}_${report.target_end} ${headerMeta}`,
+    wrap(report.aligned_target),
+    "",
+  ].join("\n");
+
+  downloadBlob(
+    content,
+    `alignment-${report.mode}-${envelope.report.alphabet}.aligned.fasta`,
+    "text/plain;charset=utf-8",
   );
 }

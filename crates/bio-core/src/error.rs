@@ -27,6 +27,8 @@ pub enum ErrorCode {
     StructureParseError,
     StructureMetadataUnavailable,
     FigureExportError,
+    VcfParseError,
+    AlignmentError,
     InternalError,
 }
 

@@ -49,7 +49,12 @@ let wasmReadyPromise: Promise<void> | null = null;
 
 async function ensureFigureWasm(): Promise<void> {
   if (!wasmReadyPromise) {
-    wasmReadyPromise = init().then(() => undefined);
+    wasmReadyPromise = init()
+      .then(() => undefined)
+      .catch((err) => {
+        wasmReadyPromise = null;
+        throw err;
+      });
   }
   await wasmReadyPromise;
 }
@@ -83,7 +88,7 @@ function triggerByteDownload(bytes: Uint8Array, filename: string, mime: string) 
   a.href = url;
   a.download = filename;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function dataUriToBytes(dataUri: string): Uint8Array {

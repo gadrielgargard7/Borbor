@@ -1,0 +1,23 @@
+##fileformat=VCFv4.2
+##source=BorborSyntheticTestFixture
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chr17,length=83257441>
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Approximate read depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=LowQual,Description="Low quality">
+##FILTER=<ID=QD2,Description="Variant confidence/quality by depth < 2.0">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE_A	SAMPLE_B
+chr1	14370	rs6054257	G	A	29.0	PASS	DP=14;AF=0.5	GT:DP	0/0:8	0/1:6
+chr1	17330	.	T	C	18.5	QD2	DP=6;AF=0.25	GT:DP	0/0:3	0/1:3
+chr1	1110696	rs6040355	A	G,T	67.0	PASS	DP=20;AF=0.33,0.67	GT:DP	1/2:10	0/1:10
+chr7	55249071	rs121913529	C	T	94.2	PASS	DP=42;AF=0.5	GT:DP	0/1:21	0/0:21
+chr7	55259515	.	CG	TA	41.0	PASS	DP=19;AF=0.25	GT:DP	0/0:9	0/1:10
+chr7	140453136	rs113488022	A	T	88.4	PASS	DP=36;AF=0.5	GT:DP	0/1:18	0/0:18
+chr17	7577120	rs28934576	C	A	52.0	PASS	DP=28;AF=0.25	GT:DP	0/0:14	0/1:14
+chr17	41245466	.	GAAA	G	37.5	PASS	DP=16;AF=0.25	GT:DP	0/1:8	0/0:8
+chr17	41246500	.	T	TGAC	44.0	PASS	DP=22;AF=0.5	GT:DP	0/1:11	0/1:11
+chr17	41251800	.	G	<DEL>	12.0	LowQual	DP=5;AF=0.25	GT:DP	0/0:2	0/1:3

@@ -20,7 +20,7 @@ import {
   type MolstarStylePreset,
   type RasterFigureFormat,
 } from "../../services/figure-export";
-import { Reveal, SurfaceButton } from "../MotionPrimitives";
+import { SurfaceButton } from "../MotionPrimitives";
 
 const LARGE_STRUCTURE_BYTES = 15 * 1024 * 1024; // 15 MiB warning threshold
 import type {
@@ -620,7 +620,12 @@ export function StructurePanel() {
 
         <div className="structure-summary-col">
           {rep && result ? (
-            <Reveal y={32} className="results-stack">
+            <motion.div
+              className="results-stack"
+              initial={reduced ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+            >
               <div className="results-toolbar">
                 <div>
                   <h3 className="h-card">Structural inventory</h3>
@@ -826,7 +831,7 @@ export function StructurePanel() {
                   {rep.methodology.secondary_structure_rule}
                 </p>
               </details>
-            </Reveal>
+            </motion.div>
           ) : (
             <div className="card-white detail-card">
               <h3 className="h-card-sub">Structural summary</h3>

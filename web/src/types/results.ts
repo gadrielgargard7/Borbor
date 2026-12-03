@@ -223,3 +223,135 @@ export interface StructureEnvelope {
   durationMs: number;
   report: StructureReport;
 }
+
+export type VcfVariantClass =
+  | "snv"
+  | "mnv"
+  | "insertion"
+  | "deletion"
+  | "symbolic"
+  | "complex";
+
+export interface VcfProgressSnapshot {
+  bytes_processed: number;
+  records_processed: number;
+  contigs_seen: number;
+  warnings_count: number;
+}
+
+export interface QualStats {
+  present_count: number;
+  missing_count: number;
+  min: number | null;
+  max: number | null;
+  mean: number | null;
+  median: number | null;
+}
+
+export interface VcfPreviewRow {
+  line: number;
+  chrom: string;
+  pos: number;
+  id: string;
+  ref_allele: string;
+  alt_alleles: string;
+  qual: number | null;
+  filter: string;
+  variant_class: VcfVariantClass;
+  info_summary: string;
+}
+
+export interface VcfMethodology {
+  parser: string;
+  ti_tv_scope: string;
+  disclaimer: string;
+}
+
+export interface VcfReport {
+  fileformat: string | null;
+  sample_count: number;
+  sample_names: string[];
+  meta_line_count: number;
+  total_records: number;
+  biallelic_records: number;
+  multiallelic_records: number;
+  snv_count: number;
+  mnv_count: number;
+  insertion_count: number;
+  deletion_count: number;
+  symbolic_count: number;
+  complex_count: number;
+  pass_records: number;
+  transitions: number;
+  transversions: number;
+  ti_tv_ratio: number | null;
+  qual_stats: QualStats;
+  filter_counts: Record<string, number>;
+  contig_counts: Record<string, number>;
+  contig_order: string[];
+  preview: VcfPreviewRow[];
+  warnings: BioError[];
+  warnings_count: number;
+  methodology: VcfMethodology;
+}
+
+export interface VcfEnvelope {
+  analysisId: string;
+  filename: string;
+  fileSizeBytes: number;
+  compressed: boolean;
+  engineVersion: string;
+  startedAt: string;
+  completedAt: string;
+  durationMs: number;
+  report: VcfReport;
+}
+
+export type AlignMode = "global" | "local" | "semi_global";
+export type AlignAlphabet = "nucleotide" | "protein";
+
+export interface AlignConfig {
+  mode: AlignMode;
+  alphabet: AlignAlphabet;
+  match_score: number;
+  mismatch_score: number;
+  gap_open: number;
+  gap_extend: number;
+}
+
+export interface AlignReport {
+  mode: AlignMode;
+  alphabet: AlignAlphabet;
+  scoring_matrix: string;
+  gap_open: number;
+  gap_extend: number;
+  score: number;
+  query_length: number;
+  target_length: number;
+  aligned_length: number;
+  query_start: number;
+  query_end: number;
+  target_start: number;
+  target_end: number;
+  identities: number;
+  positives: number;
+  mismatches: number;
+  gaps: number;
+  gap_opens: number;
+  identity_pct: number;
+  similarity_pct: number;
+  gap_pct: number;
+  aligned_query: string;
+  midline: string;
+  aligned_target: string;
+  methodology: string;
+}
+
+export interface AlignEnvelope {
+  analysisId: string;
+  engineVersion: string;
+  startedAt: string;
+  completedAt: string;
+  durationMs: number;
+  report: AlignReport;
+}

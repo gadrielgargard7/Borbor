@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { AlignmentPanel } from "../components/studio/AlignmentPanel";
 import { SequenceQcPanel } from "../components/studio/SequenceQcPanel";
 import { StructurePanel } from "../components/studio/StructurePanel";
+import { VcfPanel } from "../components/studio/VcfPanel";
 import { TRANSITION_MOUNT } from "../motion/presets";
 
 interface StudioPageProps {
   search: string;
 }
 
-type StudioTab = "sequence" | "structure";
+type StudioTab = "sequence" | "structure" | "vcf" | "align";
 
 function initialTabFromSearch(search: string): StudioTab {
   const params = new URLSearchParams(search);
   const mod = params.get("module");
   if (mod === "structure") return "structure";
+  if (mod === "vcf") return "vcf";
+  if (mod === "align") return "align";
   return "sequence";
 }
 
@@ -36,7 +40,7 @@ export function StudioPage({ search }: StudioPageProps) {
         >
           <h1 className="h-section">Open a research file.</h1>
           <p className="body-intro studio-sub">
-            Choose a sequence or protein structure file to begin local analysis.
+            Choose a sequence, variant, alignment, or protein structure module to begin local analysis.
           </p>
 
           <div
@@ -62,6 +66,24 @@ export function StudioPage({ search }: StudioPageProps) {
             >
               Structure inspection
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "vcf"}
+              className={`studio-tab ${tab === "vcf" ? "active" : ""}`}
+              onClick={() => setTab("vcf")}
+            >
+              Variant QC (VCF)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === "align"}
+              className={`studio-tab ${tab === "align" ? "active" : ""}`}
+              onClick={() => setTab("align")}
+            >
+              Pairwise alignment
+            </button>
           </div>
         </motion.div>
 
@@ -71,6 +93,12 @@ export function StudioPage({ search }: StudioPageProps) {
           </div>
           <div style={{ display: tab === "structure" ? "block" : "none" }}>
             <StructurePanel />
+          </div>
+          <div style={{ display: tab === "vcf" ? "block" : "none" }}>
+            <VcfPanel />
+          </div>
+          <div style={{ display: tab === "align" ? "block" : "none" }}>
+            <AlignmentPanel />
           </div>
         </div>
       </div>

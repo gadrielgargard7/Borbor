@@ -1,4 +1,12 @@
-export type DetectedKind = "fasta" | "fastq" | "fastq.gz" | "pdb" | "mmcif" | "unknown";
+export type DetectedKind =
+  | "fasta"
+  | "fastq"
+  | "fastq.gz"
+  | "vcf"
+  | "vcf.gz"
+  | "pdb"
+  | "mmcif"
+  | "unknown";
 
 export interface SniffResult {
   kind: DetectedKind;
@@ -12,6 +20,8 @@ export function extensionKind(filename: string): DetectedKind {
   const lower = filename.toLowerCase();
   if (lower.endsWith(".fastq.gz") || lower.endsWith(".fq.gz")) return "fastq.gz";
   if (lower.endsWith(".fastq") || lower.endsWith(".fq")) return "fastq";
+  if (lower.endsWith(".vcf.gz") || lower.endsWith(".vcf.bgz")) return "vcf.gz";
+  if (lower.endsWith(".vcf")) return "vcf";
   if (
     lower.endsWith(".fasta") ||
     lower.endsWith(".fa") ||
@@ -33,6 +43,18 @@ export async function sniffFile(file: File): Promise<SniffResult> {
   const bytes = new Uint8Array(slice);
 
   if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    if (ext === "vcf.gz" || ext === "vcf") {
+      const mismatch = ext === "vcf";
+      return {
+        kind: "vcf.gz",
+        extensionHint: ext,
+        compressed: true,
+        mismatch,
+        note: mismatch
+          ? "Gzip magic bytes detected on .vcf filename; decompressing as VCF.GZ."
+          : "Gzip-compressed VCF stream detected.",
+      };
+    }
     const mismatch = ext !== "fastq.gz" && ext !== "unknown";
     return {
       kind: "fastq.gz",
@@ -47,7 +69,9 @@ export async function sniffFile(file: File): Promise<SniffResult> {
 
   const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes).trimStart();
   let contentKind: DetectedKind = "unknown";
-  if (text.startsWith(">")) {
+  if (text.startsWith("##fileformat=VCF") || /^#CHROM\tPOS\tID\tREF\tALT/m.test(text)) {
+    contentKind = "vcf";
+  } else if (text.startsWith(">")) {
     contentKind = "fasta";
   } else if (text.startsWith("@")) {
     contentKind = "fastq";

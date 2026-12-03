@@ -1,6 +1,8 @@
+pub mod align;
 pub mod fastx;
 pub mod figure;
 pub mod structure;
+pub mod vcf;
 
 use wasm_bindgen::prelude::*;
 

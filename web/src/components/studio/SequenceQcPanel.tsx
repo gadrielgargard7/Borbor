@@ -12,7 +12,7 @@ import {
   type FigureSizeKey,
   type PlotFigureFormat,
 } from "../../services/figure-export";
-import { Reveal, SurfaceButton } from "../MotionPrimitives";
+import { SurfaceButton } from "../MotionPrimitives";
 import type {
   AlphabetOverride,
   BioError,
@@ -366,7 +366,12 @@ export function SequenceQcPanel() {
       )}
 
       {rep && result && (
-        <Reveal y={32} className="results-stack">
+        <motion.div
+          className="results-stack"
+          initial={reduced ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+        >
           <div className="results-toolbar">
             <div>
               <h3 className="h-card">Analysis summary</h3>
@@ -618,7 +623,7 @@ export function SequenceQcPanel() {
               )}
             </ul>
           </details>
-        </Reveal>
+        </motion.div>
       )}
     </div>
   );
