@@ -28,8 +28,8 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             <Reveal y={24} className="footer-brand-col">
               <div className="brand-wordmark">Borbor</div>
               <p className="body-std footer-desc">
-                Open-source tools for local sequence quality control and protein
-                structure inspection.
+                Private, open-source biology analysis tools that run directly
+                on your device.
               </p>
             </Reveal>
 
@@ -38,18 +38,18 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 <div className="footer-col-title">Explore</div>
                 <ul className="footer-list">
                   <li>{link("/#overview", "Overview")}</li>
-                  <li>{link("/#sequence-analysis", "Sequence analysis")}</li>
-                  <li>{link("/#structure-analysis", "Structure analysis")}</li>
+                  <li>{link("/#capabilities", "Tools")}</li>
+                  <li>{link("/#sequence-analysis", "Formats")}</li>
                   <li>{link("/#privacy", "Privacy")}</li>
                 </ul>
               </div>
               <div>
-                <div className="footer-col-title">Workspace</div>
+                <div className="footer-col-title">Studio</div>
                 <ul className="footer-list">
-                  <li>{link("/studio", "Open Studio")}</li>
-                  <li>{link("/studio?module=fasta", "FASTA")}</li>
-                  <li>{link("/studio?module=fastq", "FASTQ")}</li>
-                  <li>{link("/studio?module=structure", "PDB and mmCIF")}</li>
+                  <li>{link("/studio?module=sequence", "Sequence QC")}</li>
+                  <li>{link("/studio?module=structure", "3D Structure")}</li>
+                  <li>{link("/studio?module=vcf", "Variant QC")}</li>
+                  <li>{link("/studio?module=align", "Pairwise Alignment")}</li>
                 </ul>
               </div>
             </Reveal>
@@ -58,7 +58,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         <div className="footer-bottom-strip">
-          <span>Borbor | Open-source scientific software</span>
+          <span>Borbor | Open-source biology workbench by Gadriel Borbor Gargard</span>
         </div>
       </div>
     </footer>

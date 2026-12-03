@@ -38,9 +38,9 @@ export function StudioPage({ search }: StudioPageProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={reduced ? { duration: 0.1 } : TRANSITION_MOUNT}
         >
-          <h1 className="h-section">Open a research file.</h1>
+          <h1 className="h-section">Start your analysis.</h1>
           <p className="body-intro studio-sub">
-            Choose a sequence, variant, alignment, or protein structure module to begin local analysis.
+            Open any file or sequence pair below. Everything runs privately on your device.
           </p>
 
           <div

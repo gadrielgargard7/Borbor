@@ -6,11 +6,10 @@ export function LocalControlSection() {
     <section id="privacy" className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">Your research data stays under your control.</h2>
+          <h2 className="h-large">Your data stays yours.</h2>
           <p className="body-intro section-sub">
-            Borbor is designed around local processing. The scientific analysis
-            runs in your browser rather than requiring a remote file-processing
-            service.
+            Every calculation runs inside your browser, so sensitive lab data
+            never leaves your computer.
           </p>
         </Reveal>
 
@@ -19,9 +18,10 @@ export function LocalControlSection() {
             <div className="icon-tile">
               <HardDrive size={18} />
             </div>
-            <h3 className="h-card">Local processing</h3>
+            <h3 className="h-card">Stays on device</h3>
             <p className="body-std">
-              Selected research files are read and analysed within the browser.
+              Your sequences, variants, and structures stay in local memory
+              throughout every step.
             </p>
           </Reveal>
 
@@ -29,10 +29,10 @@ export function LocalControlSection() {
             <div className="icon-tile">
               <ShieldCheck size={18} />
             </div>
-            <h3 className="h-card">No research-file uploads</h3>
+            <h3 className="h-card">Zero file uploads</h3>
             <p className="body-std">
-              The application does not send selected file contents to an
-              external processing endpoint.
+              No file contents, coordinates, or results are ever sent to an
+              external server.
             </p>
           </Reveal>
 
@@ -40,10 +40,10 @@ export function LocalControlSection() {
             <div className="icon-tile">
               <FileSearch size={18} />
             </div>
-            <h3 className="h-card">Transparent calculations</h3>
+            <h3 className="h-card">Clear methods</h3>
             <p className="body-std">
-              Measurements are accompanied by their calculation methods, relevant
-              assumptions and limitations.
+              Every report records its exact formulas, scoring parameters, and
+              assumptions alongside the numbers.
             </p>
           </Reveal>
 
@@ -53,10 +53,10 @@ export function LocalControlSection() {
               <div className="icon-tile">
                 <Scale size={18} />
               </div>
-              <h3 className="h-card">Scientific restraint</h3>
+              <h3 className="h-card">No guesswork</h3>
               <p className="body-std">
-                Results should explain what was measured, how it was measured
-                and what cannot be concluded from the available data.
+                Missing annotations stay clearly marked as missing, and QC
+                metrics never overreach into clinical claims.
               </p>
             </div>
           </Reveal>

@@ -6,41 +6,41 @@ import { Reveal } from "../MotionPrimitives";
 const STAGES = [
   {
     id: "fasta",
-    title: "FASTA sequence analysis",
+    title: "Sequences",
     description:
-      "Parse multi-record nucleotide or protein FASTA files incrementally and compute length, composition and assembly metrics.",
+      "Open FASTA, FASTQ, or gzipped FASTQ files to check composition, length spread, per-cycle quality, and assembly contiguity.",
     icon: FileCode2,
     items: [
-      "Sequence count and total length",
-      "Canonical GC% excluding ambiguous bases",
-      "Min, mean, median and length quantiles",
-      "Assembly N50 and L50 when enabled",
+      "Sequence and read totals",
+      "GC percentage and base counts",
+      "Per-cycle Q20 and Q30 quality",
+      "Assembly N50 and L50",
     ],
   },
   {
-    id: "fastq",
-    title: "FASTQ quality control",
+    id: "variants",
+    title: "Variants & alignments",
     description:
-      "Stream uncompressed or gzip-compressed FASTQ reads in chunks with multiline support and Phred+33 quality profiling.",
+      "Summarize VCF calls by variant class and filter, or compare any two DNA or protein sequences directly.",
     icon: Activity,
     items: [
-      "Read count and total sequenced bases",
-      "Per-cycle mean, median and interquartile Phred",
-      "Base-weighted Q20 and Q30 percentages",
-      "Truncated-record and length-mismatch detection",
+      "SNV, MNV, indel, and symbolic counts",
+      "Biallelic Ti/Tv and filter totals",
+      "Global, local, and semi-global alignment",
+      "BLOSUM62 protein and DNA scoring",
     ],
   },
   {
     id: "structure",
-    title: "Protein structure inspection",
+    title: "3D structures",
     description:
-      "Extract structural inventory metadata in Rust and inspect the local PDB or mmCIF coordinates in Mol*.",
+      "Inspect PDB and mmCIF files interactively in 3D and export high-resolution figures sized for scientific journals.",
     icon: Box,
     items: [
-      "Model, chain, residue and atom counts",
-      "Occupancy and raw B-factor distributions",
-      "Ligand, water and alternate-location inventory",
-      "Interactive local 3D Mol* rendering",
+      "Model, chain, ligand, and water counts",
+      "Occupancy and B-factor summaries",
+      "Interactive 3D viewer styles and colors",
+      "300 and 600 DPI PNG, TIFF, and SVG exports",
     ],
   },
 ];
@@ -109,7 +109,7 @@ export function ThreeStageSection() {
     <section id="structure-analysis" className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">From file selection to scientific results.</h2>
+          <h2 className="h-large">Built for real files.</h2>
         </Reveal>
 
         {isDesktop ? (
@@ -195,7 +195,7 @@ function StageIllustration({ stage }: { stage: (typeof STAGES)[number] }) {
     <div className="stage-illus">
       <div className="stage-illus-head">
         <span className="h-card-sub">{stage.title}</span>
-        <span className="compact">Local Web Worker</span>
+        <span className="compact">Runs on your device</span>
       </div>
       <ul className="stage-illus-list">
         {stage.items.map((item) => (

@@ -6,43 +6,40 @@ export function InterpretationSection() {
       <div className="container">
         <div className="interp-head-grid">
           <Reveal y={96} preset="soft">
-            <h2 className="h-large">Measurements deserve clear interpretation.</h2>
+            <h2 className="h-large">Honest, clear results.</h2>
           </Reveal>
           <Reveal y={140} preset="soft">
             <p className="body-intro">
-              Scientific software should distinguish direct observations from
-              assumptions and estimates. Borbor must make those distinctions
-              visible.
+              Research tools should separate what was directly measured from what
+              was assumed, so every figure and table stands up to review.
             </p>
           </Reveal>
         </div>
 
         <div className="interp-cards">
           <Reveal y={64} preset="soft" className="card-white interp-card">
-            <h3 className="h-card">What was measured</h3>
+            <h3 className="h-card">What is measured</h3>
             <p className="body-std">
-              Every metric reports its exact count, formula, unit and
-              denominator, including base-weighted Q20/Q30 and canonical GC%.
+              Exact record counts, quality scores, variant classifications,
+              alignment scores, and molecular inventories with clear units.
             </p>
           </Reveal>
 
           <Reveal y={64} delay={0.06} preset="soft" className="card-white interp-card">
-            <h3 className="h-card">What was assumed</h3>
+            <h3 className="h-card">What is assumed</h3>
             <p className="body-std">
-              FASTQ scoring assumes Phred+33 encoding. B-factor values are
-              reported as raw B-factors unless the user explicitly selects pLDDT
-              convention display.
+              Quality encoding and scoring matrices are stated openly, and
+              AlphaFold pLDDT display is only enabled when you choose it.
             </p>
           </Reveal>
 
           <Reveal y={32} delay={0.12} preset="soft" className="card-dark interp-card">
             <div className="card-dark-ambient" aria-hidden="true" />
             <div className="interp-dark-inner">
-              <h3 className="h-card">What cannot be concluded</h3>
+              <h3 className="h-card">What is never claimed</h3>
               <p className="body-std">
-                Absent annotations are labelled Not provided or Not assessed.
-                Numbering gaps are never reported as missing residues, and no
-                formal clash or Ramachandran scores are claimed.
+                VCF summaries never make clinical diagnoses, missing annotations
+                stay unmarked, and no formal clash scores are invented.
               </p>
             </div>
           </Reveal>

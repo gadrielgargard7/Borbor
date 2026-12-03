@@ -232,10 +232,10 @@ export function VcfPanel() {
               e.target.value = "";
             }}
           />
-          <h2 className="h-card">Variant Call Format quality control</h2>
+          <h2 className="h-card">Variant quality control</h2>
           <p className="body-std" style={{ maxWidth: "560px", margin: "12px auto 0" }}>
-            Drop a `.vcf` or `.vcf.gz` file to inspect variant classes, biallelic Ti/Tv, FILTER counts,
-            and contig distributions locally in Rust + WebAssembly.
+            Drop a .vcf or .vcf.gz file to inspect variant classes, Ti/Tv ratios, filter tags,
+            and chromosome counts privately in your browser.
           </p>
           <div className="dropzone-actions">
             <SurfaceButton variant="primary" onClick={() => inputRef.current?.click()}>
@@ -302,7 +302,7 @@ export function VcfPanel() {
       {state === "running" && progress && (
         <div className="status-banner" role="status">
           <div className="status-banner-title">
-            Streaming VCF in Web Worker {engineVersion ? `(${engineVersion})` : ""}
+            Reading your VCF file {engineVersion ? `(v${engineVersion})` : ""}
           </div>
           <p className="body-std tabular">
             {Math.round(bytesReadRatio * 100)}% read |{" "}
@@ -317,7 +317,7 @@ export function VcfPanel() {
         <div className="status-banner" role="status">
           <div className="status-banner-title">Analysis cancelled</div>
           <p className="body-std">
-            Worker execution stopped before completion. No partial QC report was committed.
+            Analysis stopped before completion. No partial results were kept.
           </p>
         </div>
       )}

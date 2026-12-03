@@ -7,39 +7,51 @@ interface ModulesSectionProps {
 
 const MODULES = [
   {
-    id: "fasta",
-    title: "FASTA",
-    formats: ".fasta, .fa, .fna, .faa",
-    to: "/studio?module=fasta",
+    id: "sequence",
+    title: "FASTA & FASTQ",
+    formats: ".fasta, .fa, .fastq, .fastq.gz",
+    to: "/studio?module=sequence",
     items: [
-      "Sequence count and total bases or residues",
-      "Mean, median and quantile lengths",
-      "GC content (nucleotide sequences only)",
-      "Ambiguous nucleotide counts and assembly N50 / L50",
-    ],
-  },
-  {
-    id: "fastq",
-    title: "FASTQ",
-    formats: ".fastq, .fq, .fastq.gz, .fq.gz",
-    to: "/studio?module=fastq",
-    items: [
-      "Read count and total sequenced bases",
-      "Read-length distribution and quantiles",
-      "Phred+33 mean, per-cycle quality, Q20 and Q30",
-      "GC composition and truncated-record warnings",
+      "Sequence and read counts, total bases, and length range",
+      "GC content and per-letter composition breakdown",
+      "Per-cycle quality scores and Q20/Q30 rates",
+      "Assembly N50, L50, and clear quality warnings",
     ],
   },
   {
     id: "structure",
-    title: "PDB and mmCIF",
+    title: "PDB & mmCIF",
     formats: ".pdb, .ent, .cif, .mmcif",
     to: "/studio?module=structure",
     items: [
-      "Atom, residue, chain and model counts",
-      "Element, occupancy and B-factor summaries",
-      "Ligand, water and alternate-location inventory",
-      "Explicit annotations and local Mol* 3D view",
+      "Model, chain, residue, and atom inventories",
+      "Occupancy and B-factor summary ranges",
+      "Ligands, waters, and alternate conformations",
+      "Interactive 3D viewer and 300/600 DPI figure export",
+    ],
+  },
+  {
+    id: "vcf",
+    title: "VCF Variants",
+    formats: ".vcf, .vcf.gz, .vcf.bgz",
+    to: "/studio?module=vcf",
+    items: [
+      "SNV, MNV, insertion, deletion, and symbolic counts",
+      "Canonical biallelic transition/transversion ratio",
+      "Filter tag and per-chromosome call breakdowns",
+      "Quality score summary and record preview table",
+    ],
+  },
+  {
+    id: "align",
+    title: "Pairwise Alignment",
+    formats: "DNA, RNA, and Protein sequences",
+    to: "/studio?module=align",
+    items: [
+      "Global, local, and semi-global alignment modes",
+      "BLOSUM62 matrix for proteins and custom DNA scoring",
+      "Adjustable gap open and gap extension penalties",
+      "Aligned FASTA and JSON report downloads",
     ],
   },
 ];
@@ -92,7 +104,7 @@ export function ModulesSection({ onNavigate }: ModulesSectionProps) {
     <section id="sequence-analysis" className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">A closer look at what Borbor can analyse.</h2>
+          <h2 className="h-large">What you can open.</h2>
         </Reveal>
 
         <div className="modules-grid">

@@ -13,33 +13,33 @@ import { SPRING_SOFT, SPRING_STANDARD } from "../../motion/presets";
 
 const STEPS = [
   {
-    title: "Select a local file",
-    desc: "Choose a FASTA, FASTQ, gzip-compressed FASTQ, PDB or mmCIF file directly from your device.",
+    title: "Pick a file",
+    desc: "Choose a FASTA, FASTQ, VCF, PDB, or mmCIF file from your computer, or paste sequences to align.",
     icon: FilePlus2,
   },
   {
-    title: "Validate the file format",
-    desc: "Content sniffing inspects initial file bytes alongside the filename extension and flags mismatches.",
+    title: "Automatic format check",
+    desc: "Borbor inspects the start of your file and warns you if the contents do not match the filename.",
     icon: FileCheck2,
   },
   {
-    title: "Read and parse the input",
-    desc: "A dedicated Web Worker streams sequence chunks or reads structure bytes into WebAssembly.",
+    title: "Stream large inputs",
+    desc: "Large and gzipped files are read piece by piece in the background so your browser stays responsive.",
     icon: Cpu,
   },
   {
-    title: "Calculate scientific measurements",
-    desc: "The Rust engine computes sequence, quality or structural inventory statistics deterministically.",
+    title: "Compute exact metrics",
+    desc: "Quality statistics, variant tallies, alignments, or structural counts are calculated cleanly on your device.",
     icon: Calculator,
   },
   {
-    title: "Inspect the results",
-    desc: "Review summary cards, plots, warnings, methodology notes and local 3D Mol* visualization.",
+    title: "Inspect visuals & tables",
+    desc: "Explore interactive charts, alignment tracks, variant previews, and 3D molecular views.",
     icon: BarChart3,
   },
   {
-    title: "Export the available analysis summary",
-    desc: "Download a versioned JSON report containing metrics, settings, warnings and calculation definitions.",
+    title: "Export reports & figures",
+    desc: "Download JSON and CSV summaries, aligned FASTA, or 300/600 DPI journal-sized figures.",
     icon: Download,
   },
 ];
@@ -82,7 +82,7 @@ export function WorkflowTimelineSection() {
     <section className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">A clear path through every analysis.</h2>
+          <h2 className="h-large">How it works.</h2>
         </Reveal>
 
         <motion.div

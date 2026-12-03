@@ -2,29 +2,29 @@ import { Reveal } from "../MotionPrimitives";
 
 const ROW_1 = [
   {
-    title: "Read and sequence counts",
-    desc: "Exact record totals and sequenced base or residue counts.",
+    title: "Sequence & read totals",
+    desc: "Exact counts of every read, sequence, base, or residue in your file.",
     dark: false,
     span: "narrow",
     y: 48,
   },
   {
     title: "Base composition",
-    desc: "Individual nucleotide or amino-acid counts with ambiguity tracking.",
+    desc: "Letter-by-letter nucleotide or amino acid tallies with ambiguous bases shown separately.",
     dark: false,
     span: "narrow",
     y: 72,
   },
   {
     title: "GC content",
-    desc: "Canonical GC percentage excluding ambiguous bases from the denominator.",
+    desc: "GC percentage measured across canonical A, C, G, T, and U bases only.",
     dark: false,
     span: "narrow",
     y: 96,
   },
   {
-    title: "Read-length distribution",
-    desc: "Minimum, maximum, arithmetic mean, median, quantiles and deterministic length histograms.",
+    title: "Length spread & N50",
+    desc: "Minimum, maximum, mean, median, quantiles, histograms, and assembly N50 and L50.",
     dark: true,
     span: "wide",
     y: 120,
@@ -33,29 +33,29 @@ const ROW_1 = [
 
 const ROW_2 = [
   {
-    title: "Per-cycle quality",
-    desc: "Positional Phred+33 mean, median and interquartile summaries across reads.",
+    title: "Quality by cycle",
+    desc: "Mean, median, and spread of quality scores along every read position.",
     dark: false,
     span: "medium",
     y: 64,
   },
   {
-    title: "Q20 and Q30",
-    desc: "Base-weighted fraction of quality-scored bases meeting Q20 and Q30 thresholds.",
+    title: "Q20 & Q30 rates",
+    desc: "Exact share of bases meeting high-accuracy Q20 and Q30 thresholds.",
     dark: false,
     span: "wide",
     y: 88,
   },
   {
-    title: "Atom and residue inventory",
-    desc: "Observed atom, residue, element, occupancy and B-factor summaries.",
+    title: "Variant & Ti/Tv metrics",
+    desc: "SNVs, indels, filter tags, and canonical transition-to-transversion ratios.",
     dark: false,
     span: "small",
     y: 112,
   },
   {
-    title: "Chain and model summaries",
-    desc: "Per-chain polymer and hetero counts alongside model totals.",
+    title: "Structure & figure exports",
+    desc: "Chain, ligand, and B-factor tables plus 300 and 600 DPI journal figures.",
     dark: false,
     span: "small",
     y: 136,
@@ -67,7 +67,7 @@ export function MeasurementsBentoSection() {
     <section className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">Measurements that help you inspect the data.</h2>
+          <h2 className="h-large">Clear, honest numbers.</h2>
         </Reveal>
 
         <div className="meas-row-1">

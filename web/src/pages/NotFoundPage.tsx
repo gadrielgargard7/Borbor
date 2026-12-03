@@ -12,10 +12,10 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
           className="card-white"
           style={{ padding: "48px 36px", maxWidth: 640 }}
         >
-          <h1 className="h-section">Page not found</h1>
+          <h1 className="h-section">Page not found.</h1>
           <p className="body-intro" style={{ marginTop: 12 }}>
-            The requested route is not part of Borbor. Return to the overview or
-            open the local analysis Studio.
+            This page does not exist. Return home or jump straight into the
+            Studio.
           </p>
           <div
             style={{

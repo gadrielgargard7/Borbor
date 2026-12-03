@@ -261,9 +261,9 @@ export function AlignmentPanel() {
       <div className="card-white" style={{ padding: "32px" }}>
         <div className="results-toolbar">
           <div>
-            <h2 className="h-card">Pairwise sequence alignment</h2>
+            <h2 className="h-card">Pairwise alignment</h2>
             <p className="body-std" style={{ marginTop: "6px" }}>
-              Paste raw or single-entry FASTA sequences. Runs Gotoh affine-gap DP locally in Rust + WebAssembly.
+              Paste raw or FASTA sequences to compare them side by side privately in your browser.
             </p>
           </div>
           <div className="toolbar-actions">

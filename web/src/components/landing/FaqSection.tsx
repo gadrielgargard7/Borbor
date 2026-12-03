@@ -5,36 +5,36 @@ import { SPRING_ACCORDION, SPRING_STANDARD } from "../../motion/presets";
 
 const FAQS = [
   {
-    q: "Which file formats does Borbor support?",
-    a: "In the current release, Borbor supports FASTA (.fasta, .fa, .fna, .faa), FASTQ (.fastq, .fq), gzip-compressed FASTQ (.fastq.gz, .fq.gz), PDB (.pdb, .ent) and PDBx/mmCIF (.cif, .mmcif).",
+    q: "Which file formats can I open?",
+    a: "Borbor supports FASTA (.fasta, .fa, .fna, .faa), FASTQ (.fastq, .fq, .fastq.gz, .fq.gz), VCF (.vcf, .vcf.gz), PDB (.pdb, .ent), and mmCIF (.cif, .mmcif), plus raw or FASTA-formatted pairs for sequence alignment.",
   },
   {
-    q: "Do my research files leave my device?",
-    a: "No. Selected files are read and analysed locally inside browser Web Workers using WebAssembly. No file contents, coordinates or derived reports are uploaded to an external server.",
+    q: "Do my files leave my computer?",
+    a: "No. All reading, calculation, 3D rendering, and figure export happen directly in your browser. Nothing is uploaded to any server.",
   },
   {
-    q: "Does Borbor require an account?",
-    a: "No. Borbor has no login, account system or subscription requirement.",
+    q: "Do I need an account?",
+    a: "No. Borbor is free to use with no sign-in, no subscription, and no file-size paywalls.",
   },
   {
-    q: "How are FASTQ quality scores calculated?",
-    a: "Quality characters are interpreted using Phred+33 (Q = ASCII - 33). Q20 and Q30 are reported as base-weighted percentages across all valid quality-scored bases.",
+    q: "Can I export images for a journal paper?",
+    a: "Yes. You can size 3D structures and QC charts to standard journal widths (85 mm, 114 mm, 174 mm, or square) and export them at 300 DPI or 600 DPI in PNG, TIFF, or vector SVG.",
   },
   {
-    q: "How does Borbor handle ambiguous nucleotides?",
-    a: "Ambiguous bases such as N and IUPAC ambiguity codes are counted and reported separately, and are excluded from the canonical GC% denominator (A + C + G + T + U).",
+    q: "How are FASTQ quality and GC content calculated?",
+    a: "Quality profiles automatically detect Phred encoding (Phred+33 or Phred+64) and report base-weighted Q20 and Q30 percentages. Canonical GC% excludes ambiguous bases such as N from the denominator.",
   },
   {
-    q: "Does Borbor interpret every B-factor as pLDDT?",
-    a: "No. B-factors are reported as raw B-factors by default. An explicit user-selected toggle is provided for AlphaFold-style files where the B-factor column stores pLDDT.",
+    q: "Does Borbor interpret VCF calls clinically?",
+    a: "No. Variant QC summarizes record counts, variant types, filters, quality distributions, and canonical biallelic Ti/Tv ratios without making clinical or pathogenicity claims.",
   },
   {
-    q: "Does Borbor calculate formal protein validation scores?",
-    a: "No. The current release provides a conservative structural inventory and local 3D Mol* visualization. Formal MolProbity clash scores and Ramachandran validation are not claimed.",
+    q: "Does Borbor treat every B-factor as pLDDT?",
+    a: "No. B-factors are displayed as raw values by default. An explicit AlphaFold pLDDT mode is available when viewing predicted structures.",
   },
   {
-    q: "Can I use Borbor for alignment and variant analysis?",
-    a: "Not in the current release. Pairwise alignment, VCF/BCF variant inspection and BAM/CRAM processing are out of scope for Phase 1.",
+    q: "What alignment options are included?",
+    a: "You can run Global (Needleman-Wunsch), Local (Smith-Waterman), and Semi-global alignments with customizable gap penalties for DNA/RNA or BLOSUM62 scoring for proteins.",
   },
 ];
 
@@ -50,7 +50,7 @@ export function FaqSection() {
     <section className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">Questions about using Borbor.</h2>
+          <h2 className="h-large">Common questions.</h2>
         </Reveal>
 
         <div className="faq-list">

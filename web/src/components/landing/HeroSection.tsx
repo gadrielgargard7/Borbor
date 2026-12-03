@@ -8,7 +8,7 @@ interface HeroSectionProps {
   onNavigate: (to: string) => void;
 }
 
-const FORMATS = ["FASTA", "FASTQ", "PDB", "mmCIF"];
+const FORMATS = ["FASTA", "FASTQ", "VCF", "PDB", "mmCIF"];
 
 function CountUpMetric({
   target,
@@ -74,7 +74,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           <div className="hero-grid">
             <div className="hero-left">
               <TextResolve
-                text="Sequence and structure analysis, in your browser."
+                text="Your browser biology lab."
                 className="h-hero"
                 as="h1"
               />
@@ -87,10 +87,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   reduced ? { duration: 0.1 } : { duration: 0.4, delay: 0.4 }
                 }
               >
-                Borbor brings genomic sequence quality control and protein
-                structure inspection into one local research workspace. Select a
-                file, run the available analysis and review your results on your
-                device.
+                Check sequence quality, inspect 3D protein structures, summarize
+                VCF variants, and align sequences right on your device. No
+                accounts, no queues, and no file uploads.
               </motion.p>
 
               <motion.div
@@ -112,7 +111,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   variant="secondary"
                   onClick={() => onNavigate("/#capabilities")}
                 >
-                  Explore capabilities
+                  See what it does
                 </SurfaceButton>
               </motion.div>
 
@@ -125,18 +124,18 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 }
               >
                 <CountUpMetric
-                  target={4}
-                  label="supported formats"
+                  target={5}
+                  label="file formats"
                   delayMs={900}
                 />
                 <CountUpMetric
-                  target={2}
-                  label="analysis areas"
+                  target={4}
+                  label="analysis tools"
                   delayMs={900}
                 />
                 <CountUpMetric
                   target={0}
-                  label="remote file uploads"
+                  label="files uploaded"
                   delayMs={900}
                 />
               </motion.div>
@@ -147,8 +146,9 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 <div className="preview-topbar">
                   <span className="preview-brand">Borbor Studio</span>
                   <div className="preview-tabs">
-                    <span className="preview-tab active">Sequence QC</span>
+                    <span className="preview-tab active">Sequence</span>
                     <span className="preview-tab">Structure</span>
+                    <span className="preview-tab">Variants</span>
                   </div>
                 </div>
 
@@ -156,12 +156,12 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   <div className="icon-tile">
                     <Upload size={18} />
                   </div>
-                  <div className="preview-drop-title">Choose a sequence file</div>
+                  <div className="preview-drop-title">Drop a research file</div>
                   <div className="compact">
-                    FASTA, FASTQ, FASTQ.GZ, PDB or mmCIF
+                    FASTA, FASTQ, VCF, PDB, or mmCIF
                   </div>
                   <div className="preview-status-row">
-                    <span className="compact">Ready for local analysis</span>
+                    <span className="compact">Private on this device</span>
                   </div>
                 </div>
 
@@ -249,7 +249,18 @@ function FormatMarquee() {
     };
   }, [reduced]);
 
-  const items = ["FASTA", "FASTQ", "PDB", "mmCIF", "FASTA", "FASTQ", "PDB", "mmCIF"];
+  const items = [
+    "FASTA",
+    "FASTQ",
+    "VCF",
+    "PDB",
+    "mmCIF",
+    "FASTA",
+    "FASTQ",
+    "VCF",
+    "PDB",
+    "mmCIF",
+  ];
 
   return (
     <motion.div

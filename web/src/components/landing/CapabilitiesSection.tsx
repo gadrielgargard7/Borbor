@@ -5,13 +5,10 @@ export function CapabilitiesSection() {
     <section id="capabilities" className="section-pad">
       <div className="container">
         <Reveal y={64} className="section-head">
-          <h2 className="h-large">
-            Scientific analysis without unnecessary complexity.
-          </h2>
+          <h2 className="h-large">Four core tools.</h2>
           <p className="body-intro section-sub">
-            Open sequence and structure files, inspect their contents and review
-            meaningful measurements without sending research data to another
-            service.
+            Inspect sequences, variants, alignments, and 3D structures right away
+            without sending your data anywhere.
           </p>
         </Reveal>
 
@@ -20,8 +17,8 @@ export function CapabilitiesSection() {
             <div className="cap-illus" aria-hidden="true">
               <div className="illus-ui-box">
                 <div className="illus-row-head">
-                  <span>FASTA</span>
-                  <span className="illus-pill">.fasta / .fa / .fna / .faa</span>
+                  <span>FASTA & FASTQ</span>
+                  <span className="illus-pill">.fasta / .fastq.gz</span>
                 </div>
                 <div className="illus-bars">
                   <div className="illus-bar" style={{ width: "84%" }} />
@@ -29,18 +26,18 @@ export function CapabilitiesSection() {
                   <div className="illus-bar" style={{ width: "71%" }} />
                 </div>
                 <div className="illus-footer-labels">
-                  <span>Composition</span>
                   <span>GC%</span>
+                  <span>Q20 / Q30</span>
                   <span>N50 / L50</span>
                 </div>
               </div>
               <div className="cap-fade" />
             </div>
             <div className="cap-body">
-              <h3 className="h-card">FASTA sequence statistics</h3>
+              <h3 className="h-card">Sequence quality</h3>
               <p className="body-std">
-                Inspect sequence counts, nucleotide composition, GC content,
-                sequence lengths and assembly statistics.
+                Check read counts, base composition, GC content, quality scores,
+                and assembly contiguity in seconds.
               </p>
             </div>
           </Reveal>
@@ -66,18 +63,18 @@ export function CapabilitiesSection() {
                   />
                 </svg>
                 <div className="illus-footer-labels">
-                  <span>Phred+33</span>
-                  <span>Per-cycle</span>
-                  <span>Q20 / Q30</span>
+                  <span>VCF Ti/Tv</span>
+                  <span>BLOSUM62</span>
+                  <span>Global / Local</span>
                 </div>
               </div>
               <div className="cap-fade" />
             </div>
             <div className="cap-body">
-              <h3 className="h-card">FASTQ quality profiles</h3>
+              <h3 className="h-card">Variants & alignments</h3>
               <p className="body-std">
-                Review read counts, read-length distributions, per-cycle quality
-                and Q20/Q30 measurements.
+                Summarize VCF variant classes and filters, or align DNA and
+                protein sequences side by side.
               </p>
             </div>
           </Reveal>
@@ -93,18 +90,18 @@ export function CapabilitiesSection() {
                   <circle cx="136" cy="44" r="4" fill="#44454C" />
                 </svg>
                 <div className="illus-footer-labels">
-                  <span>Models</span>
-                  <span>Chains</span>
                   <span>Mol* 3D</span>
+                  <span>Chains</span>
+                  <span>600 DPI</span>
                 </div>
               </div>
               <div className="cap-fade" />
             </div>
             <div className="cap-body">
-              <h3 className="h-card">Protein structure analysis</h3>
+              <h3 className="h-card">3D structures & figures</h3>
               <p className="body-std">
-                Inspect PDB and mmCIF structures through atom, residue, chain
-                and model summaries, alongside interactive 3D visualization.
+                Explore PDB and mmCIF structures in 3D, check chains and ligands,
+                and export journal-ready PNG, TIFF, or SVG figures.
               </p>
             </div>
           </Reveal>
