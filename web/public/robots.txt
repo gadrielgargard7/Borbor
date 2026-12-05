@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://borbor.gadrielgargard.com/sitemap.xml

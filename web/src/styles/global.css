@@ -9,6 +9,7 @@ html {
   background-color: var(--bg-page);
   color: var(--text-body);
   font-family: var(--font-sans);
+  scroll-padding-top: var(--header-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

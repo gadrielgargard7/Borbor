@@ -1,9 +1,12 @@
 {
   "name": "bio-wasm",
   "type": "module",
+  "collaborators": [
+    "Gadriel Borbor Gargard"
+  ],
   "description": "Thin WebAssembly bindings for bio-core",
   "version": "0.1.0",
-  "license": "MIT OR Apache-2.0",
+  "license": "Apache-2.0",
   "files": [
     "bio_wasm_bg.wasm",
     "bio_wasm.js",

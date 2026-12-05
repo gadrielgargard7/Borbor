@@ -4,15 +4,14 @@
   top: 0;
   z-index: 50;
   width: 100%;
+  height: var(--header-height);
   padding: 0 var(--gutter);
-  transition: padding 200ms ease;
-}
-
-.site-header.floating {
-  padding-top: 12px;
+  display: flex;
+  align-items: center;
 }
 
 .header-inner {
+  width: 100%;
   max-width: var(--max-width);
   height: var(--header-height);
   margin: 0 auto;
@@ -23,12 +22,19 @@
   padding: 0 4px;
   border-radius: 14px;
   border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0);
+  transition:
+    height 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .header-inner.is-floating {
-  height: 64px;
+  height: 62px;
   padding: 0 18px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   border-color: var(--border-light);
   box-shadow: var(--shadow-float);
@@ -221,4 +227,82 @@
   padding: 0 var(--gutter);
   font-size: 13px;
   color: var(--text-muted);
+}
+
+.footer-author-link {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  transition: text-decoration-color 150ms ease, opacity 150ms ease;
+}
+
+.footer-author-link:hover {
+  text-decoration-color: var(--white);
+  opacity: 0.9;
+}
+
+
+/* Phone Desktop Recommendation Modal (native <dialog>) */
+.desktop-notice-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.desktop-notice-dialog[open] {
+  margin: auto;
+  padding: 0;
+  width: calc(100vw - 32px);
+  max-width: 420px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: var(--shadow-float);
+  color: var(--text-body);
+}
+
+.desktop-notice-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(18, 18, 24, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.desktop-notice-inner {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desktop-notice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desktop-notice-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-page);
+  color: var(--near-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.desktop-notice-title {
+  margin-top: 4px;
+}
+
+.desktop-notice-body {
+  color: var(--text-secondary);
+}
+
+.desktop-notice-actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
 }

@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "How are FASTQ quality and GC content calculated?",
-    a: "Quality profiles automatically detect Phred encoding (Phred+33 or Phred+64) and report base-weighted Q20 and Q30 percentages. Canonical GC% excludes ambiguous bases such as N from the denominator.",
+    a: "Quality profiles use Phred+33 (Q = ASCII - 33) and warn automatically if scores above Q42 suggest Phred+64 input. Canonical GC% excludes ambiguous bases such as N from the denominator.",
   },
   {
     q: "Does Borbor interpret VCF calls clinically?",

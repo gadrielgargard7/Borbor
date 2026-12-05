@@ -58,7 +58,17 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
 
         <div className="footer-bottom-strip">
-          <span>Borbor | Open-source biology workbench by Gadriel Borbor Gargard</span>
+          <span>
+            Borbor | Open-source biology workbench by{" "}
+            <a
+              href="https://gadrielgargard.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-author-link"
+            >
+              Gadriel Borbor Gargard
+            </a>
+          </span>
         </div>
       </div>
     </footer>

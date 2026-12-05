@@ -25,12 +25,23 @@ export function SiteHeader({ route, onNavigate }: SiteHeaderProps) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setFloating(window.scrollY > 84);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      // Hysteresis avoids toggling rapidly around a single threshold while scrolling.
+      setFloating((prev) => (prev ? y > 48 : y > 96));
     };
-    onScroll();
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   useEffect(() => {
@@ -63,11 +74,7 @@ export function SiteHeader({ route, onNavigate }: SiteHeaderProps) {
         animate={{ opacity: 1 }}
         transition={reduced ? { duration: 0.1 } : { duration: 0.2 }}
       >
-        <motion.div
-          layout={!reduced}
-          transition={SPRING_STANDARD}
-          className={`header-inner ${floating ? "is-floating" : ""}`}
-        >
+        <div className={`header-inner ${floating ? "is-floating" : ""}`}>
           <a
             href="/"
             className="brand-wordmark"
@@ -134,7 +141,7 @@ export function SiteHeader({ route, onNavigate }: SiteHeaderProps) {
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
-        </motion.div>
+        </div>
       </motion.header>
 
       <AnimatePresence>

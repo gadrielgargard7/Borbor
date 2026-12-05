@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/
 import { useAppRouter } from "./router";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
+import { DesktopNoticeModal } from "./components/DesktopNoticeModal";
 import { LandingPage } from "./pages/LandingPage";
 import { StudioPage } from "./pages/StudioPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -43,6 +44,7 @@ export function App() {
       <SiteHeader route={route} onNavigate={navigate} />
       <RoutedView route={route} search={search} navigate={navigate} />
       <SiteFooter onNavigate={navigate} />
+      <DesktopNoticeModal />
     </MotionConfig>
   );
 }
